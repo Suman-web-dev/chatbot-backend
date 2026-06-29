@@ -7,14 +7,7 @@ console.log("Starting server...");
 const app = express();
 const PORT = 3000;
 app.use(cors({
-    origin: [
-        'http://localhost:3000',
-        'http://localhost:3001',
-        'http://127.0.0.1:3000',
-
-
-        'https://chatbot-backend-r53m.onrender.com'
-    ],
+    origin: '*',
     credentials: true
 }));
 app.use(express.json());
