@@ -7,27 +7,29 @@ console.log("Starting server...");
 const app = express();
 const PORT = 3000;
 app.use(cors({
-  origin: [
-    'http://localhost:3000',
-    'http://localhost:3001',
-    'http://127.0.0.1:3000',
-    'https://tea-spark-frontend.vercel.app'
-  ],
-  credentials: true
+    origin: [
+        'http://localhost:3000',
+        'http://localhost:3001',
+        'http://127.0.0.1:3000',
+       
+
+        'https://chatbot-backend-r53m.onrender.com'
+    ],
+    credentials: true
 }));
 app.use(express.json());
-app.get("/", (req,res) =>{
+app.get("/", (req, res) => {
     res.send("Welcome to MyGpt");
 
 })
 app.post("/chat", async (req, res) => {
     try {
-        const { message , threadId} = req.body;
-        console.log("Message" , message);
+        const { message, threadId } = req.body;
+        console.log("Message", message);
 
-        const result = await generate(message ,threadId);
+        const result = await generate(message, threadId);
 
-        console.log("after result Message" , message ,threadId);
+        console.log("after result Message", message, threadId);
 
         res.json({
             message: result,
@@ -40,6 +42,6 @@ app.post("/chat", async (req, res) => {
         });
     }
 });
-app.listen(PORT,()=>{
+app.listen(PORT, () => {
     console.log(`Server is Running on ${PORT}`);
 });
