@@ -1,6 +1,8 @@
 import express, { json } from "express";
 import { generate } from "./chat-bot.js";
 import cors from "cors";
+import dotenv from "dotenv";
+dotenv.config();
 console.log("Starting server...");
 const app = express();
 const PORT = 3000;
